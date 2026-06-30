@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+/* Custom scrollbars for the dark theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #273449 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #273449;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3a4a63;
+}
+
+/* Streaming caret */
+.stream-caret::after {
+  content: "▋";
+  margin-left: 1px;
+  color: #7c5cff;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Markdown body styling */
+.md-body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.md-body p {
+  margin: 0.5rem 0;
+}
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+  color: #f1f5f9;
+}
+.md-body h1 {
+  font-size: 1.3rem;
+}
+.md-body h2 {
+  font-size: 1.15rem;
+}
+.md-body h3 {
+  font-size: 1.05rem;
+}
+.md-body ul,
+.md-body ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+.md-body ul {
+  list-style: disc;
+}
+.md-body ol {
+  list-style: decimal;
+}
+.md-body li {
+  margin: 0.2rem 0;
+}
+.md-body a {
+  color: #9d8bff;
+  text-decoration: underline;
+}
+.md-body code {
+  background: #0f1623;
+  border: 1px solid #1c2738;
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.md-body pre {
+  background: #0b1018;
+  border: 1px solid #1c2738;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.md-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.md-body blockquote {
+  border-left: 3px solid #273449;
+  padding-left: 0.9rem;
+  color: #94a3b8;
+  margin: 0.5rem 0;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+.md-body th,
+.md-body td {
+  border: 1px solid #1c2738;
+  padding: 0.4rem 0.7rem;
+}
